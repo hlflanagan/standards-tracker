@@ -868,6 +868,29 @@ Date: 2026-12-16
    points corresponding to claims 48-53, 62-67 and 73-94 of the
    application.  The terminology section is identical in all three
    parts.  Patent applications are pending; no patent grant is asserted.
+- **draft-rehfeld-apix-quality-01** (new-draft, score 22, trust_infrastructure) [none]: [APIX Quality Attestation Extension: Verifiable Product, Process, and Organisation Quality Claims for Discovered Services](https://datatracker.ietf.org/doc/draft-rehfeld-apix-quality/) — The APIX Core specification defines a three-dimensional trust model —
+   Organisation Trust Level (O), Service Verification Level (S), and
+   Liveness — that lets a consuming agent decide whether a discovered
+   service is operated by a verified party, is technically reachable and
+   consistent, and is currently alive.  These dimensions do not describe
+   the _quality_ of what a service produces.  They cannot answer whether
+   a manufacturing process is GMP-certified, whether a product carries
+   an independent quality grade, or whether an organisation holds a
+   domain quality certification, nor who attested any of these and with
+   what strength.
+
+   This document defines the APIX Quality Attestation Extension: a
+   cross-cutting extension, docking via the structured extensions
+   container of the APM (APIX Core, Section 7.1), that records third-
+   party and self-declared quality claims about a discovered service's
+   Organisation, Process, or Product, each carried with an explicit
+   assurance level, attestation provenance, validity state, and
+   liability regime.  The extension reuses and extends the Core
+   Verification Basis Registry for provenance and mirrors the Core
+   capability-taxonomy governance for its criterion vocabulary.  It is
+   the mechanism by which measurable quality enters the agentic purchase
+   decision without re-introducing the central-arbiter and race-to-the-
+   bottom failure modes the Core is designed to prevent.
 - **draft-chambers-cxp-profile-00** (new-draft, score 21, authorization) [none]: [CXP-001: Cryptographic eXecution Profile - Execution Mandates, Trust State & Receipts](https://datatracker.ietf.org/doc/draft-chambers-cxp-profile/) — This document profiles OAuth 2.0 Rich Authorization Requests,
    Selective Disclosure JWTs, JWT Authorization Grants, and the key-
    binding delegation mechanics of the OAuth delegation drafts in order
@@ -1289,20 +1312,6 @@ Date: 2026-12-16
    infrastructure from the infrastructure hosting the agent's private
    key. The objective is to prevent credential disclosure from enabling
    another agent to independently exercise the associated identity.
-- **draft-vandemeent-jis-identity-03** (new-draft, score 19, core_identity) [none]: [JIS: JTel Identity Standard - Identity and Trust Establishment for Autonomous Agents](https://datatracker.ietf.org/doc/draft-vandemeent-jis-identity/) — This document defines JIS (JTel Identity Standard), a protocol for
-   establishing identity, negotiating trust, and binding intent
-   declarations to actor interactions.  JIS provides three core
-   mechanisms: a dual-keypair identity model separating human-device
-   binding (HID) from device authentication (DID), a trust establishment
-   handshake (FIR/A) that negotiates capabilities and records intent,
-   and a human-readable context layer (Humotica) that captures the
-   sense, context, intent, and explanation for every interaction.
-
-   JIS is transport-agnostic and operates as a semantic layer above
-   existing protocols.  It integrates with TIBET [TIBET] for provenance
-   tracking, and is consumed by UPIP [UPIP], RVP [RVP], and AINS [AINS]
-   for process integrity, continuous verification, and agent discovery
-   respectively.
 - **draft-williams-intent-token-03** (new-draft, score 19, authorization) [none]: [The Intent Token: A Cryptographic Authorization Primitive for Autonomous Agents](https://datatracker.ietf.org/doc/draft-williams-intent-token/) — This document specifies the Intent Token, a cryptographic
    authorization primitive for autonomous AI agent systems.  An Intent
    Token binds an autonomous agent action to a cryptographically signed,
@@ -1329,6 +1338,26 @@ Date: 2026-12-16
    agility including a migration path to post-quantum signature
    algorithms (Section 5.1), and resolves an inconsistency in the
    stated expiry date.
+- **draft-pandey-agent-identity-03** (new-draft, score 18, authorization) [none]: [Session-Scoped Authorization for AI Agents: A Per-Tool-Call Authorization Profile Building on WIMSE and OAuth](https://datatracker.ietf.org/doc/draft-pandey-agent-identity/) — Autonomous AI agents act with privileges: they call tools, read and
+   write data, and operate services.  In most current deployments they
+   do so under shared service accounts, with permissions broader than
+   any single task requires and without an audit trail that binds an
+   action to the agent that took it and the human on whose behalf it
+   acted.  This document specifies a session-scoped authorization
+   profile for AI agents, building on the WIMSE architecture and the
+   OAuth 2.0 protocol family.  Each agent is a first-class IAM principal
+   with its own credentials.  Each session is bound to an authenticated
+   human sponsor through an authenticated delegation chain.
+   Authorization is evaluated at every tool call, with effective
+   permissions computed as the intersection -- never the union -- of the
+   agent principal's permissions, the sponsor's permissions, and the
+   session scope.  Actions that cannot be evaluated are denied (fail
+   closed), defined classes of irreversible actions require sponsor
+   approval, and every evaluated tool call produces a tamper-evident
+   audit receipt.  The document defines the model, states requirements
+   for implementations, maps the model onto existing OAuth and WIMSE
+   mechanisms, and gives full security considerations.  It defines no
+   new protocol and requests no IANA actions.
 - **draft-sato-soos-aop-04** (new-draft, score 18, agent_identity) [none]: [The Agent Orchestration Protocol (AOP) for Agentic AI Systems](https://datatracker.ietf.org/doc/draft-sato-soos-aop/) — A single AI agent acting within a governed session is not the
    hardest governance problem.  The hardest problem is what happens
    when that agent must delegate: when the mission is too large for one
@@ -1418,18 +1447,16 @@ Date: 2026-12-16
    decouples authentication from authorization.  This provides a second
    migration path, from static symmetric keys to ephemeral asymmetric
    keys used for authentication, with a range of options in between.
-- **draft-agrawal-hdtp-00** (new-draft, score 16, adjacent_watchlist) [none]: [Human Delegated Trust Protocol (HDTP)](https://datatracker.ietf.org/doc/draft-agrawal-hdtp/) — The Human Delegated Trust Protocol (HDTP) enables an agent acting for
-   one person to communicate with an agent acting for another.  A person
-   retains control of a root identity and authorizes a hosting endpoint
-   with a short-lived certificate.  Contacts pin the root identity;
-   their agents authenticate requests and authorize individual
-   capabilities according to each person's policy.
-
-   This document describes HDTP 1.0.1: contact establishment using
-   vCards and invitations, mutual TLS, access to Model Context Protocol
-   (MCP) tools, and a sealed envelope for deployment paths where TLS
-   terminates before the recipient.  It specifies the wire objects,
-   validation rules, and interoperability constraints of that release.
+- **draft-luna-eagf-agent-delegation-semantics-05** (new-draft, score 17, core_identity) [none]: [Semantic Governance Requirements for AI Agent Delegation and Handoff](https://datatracker.ietf.org/doc/draft-luna-eagf-agent-delegation-semantics/) — AI agents increasingly decide and act on behalf of organizations and
+   delegate work to other agents.  Identity, authentication,
+   authorization and runtime control mechanisms establish who is acting
+   and what is permitted, but they do not by themselves preserve the
+   organizational meaning of a delegation: the bounded authority,
+   purpose, material context, and the distinction between a
+   recommendation, a decision, an action and its outcome.  This document
+   states requirements, derived from the Enterprise Agent Governance
+   Framework (EAGF), that such semantics be preserved across tool calls,
+   delegations and agent-to-agent handoffs.  It defines no new protocol.
 - **draft-correctover-ccs-12** (new-draft, score 16, core_identity) [none]: [Correctover Conformance Shape (CCS): Runtime Verification for AI Agent Tool Calls](https://datatracker.ietf.org/doc/draft-correctover-ccs/) — This document defines the Correctover Conformance Shape (CCS), a
    runtime verification framework for AI agent tool calls.  CCS
    specifies seven verification dimensions (Structure, Schema, Latency,
@@ -1675,6 +1702,18 @@ Date: 2026-12-16
    or CBOR Object Signing and Encryption (COSE), such as JWT, SD-JWT,
    CBOR Web Token, and ISO mdoc.  It also defines an extension point and
    a registry for future status mechanisms.
+- **draft-ietf-rats-eat-da-01** (new-draft, score 15, trust_infrastructure) [rats]: [An EAT Profile for Trustworthy Device Assignment](https://datatracker.ietf.org/doc/draft-ietf-rats-eat-da/) — In confidential computing, device assignment (DA) is the method by
+   which a device (e.g., network adapter, GPU), whether on-chip or
+   behind a PCIe Root Port, is assigned to a Trusted Virtual Machine
+   (TVM).  For the TVM to trust an assigned device, the device must
+   provide the TVM with attestation Evidence confirming its identity,
+   the state of its firmware and configuration.
+
+   Since Evidence claims can be processed by 3rd party entities (e.g.,
+   Verifiers, Relying Parties) external to the TVM, there is a need to
+   standardize the representation of DA-related information in Evidence
+   to ensure interoperability.  This document defines an attestation
+   Evidence format for DA as an EAT (Entity Attestation Token) profile.
 - **draft-morrison-ot-command-authority-05** (new-draft, score 15, authorization) [none]: [Authorised and Attributable Agent Authority for Operational-Technology Control Actions](https://datatracker.ietf.org/doc/draft-morrison-ot-command-authority/) — This memo specifies a binding profile by which a control action
    issued to an operational-technology (OT) or industrial control system
    on the authority of a software agent is refused unless it carries a
@@ -2287,13 +2326,6 @@ Date: 2026-12-16
    official registers, such as WIPO PATENTSCOPE and the Indian Patent
    Office.  This notice does not assert claim coverage of every
    mechanism, priority entitlement or patentability.
-- **draft-ietf-agentproto-usecases-requirements-01** (new-draft, score 13, core_identity) [agentproto]: [Agentic AI Use Cases and Requirements](https://datatracker.ietf.org/doc/draft-ietf-agentproto-usecases-requirements/) — This document describes use cases for agentic AI communication
-   systems and derives protocol requirements from those use cases.  The
-   requirements are intended to guide IETF standardization work on
-   protocols in the context of agent-to-agent communication, agent-to-
-   tool communication, with focus on dialog management, transport,
-   multimodal communication, communication security, agent identity and
-   authentication.
 - **draft-lee-wimse-local-tool-call-proof-02** (new-draft, score 13, authorization) [none]: [Per-Call Proof for Local Tool Invocation by AI Agents](https://datatracker.ietf.org/doc/draft-lee-wimse-local-tool-call-proof/) — AI agents increasingly act through local tool servers that run on the
    same host and are reached over inter-process channels such as the
    stdio transport of the Model Context Protocol (MCP).  These channels
@@ -2364,30 +2396,6 @@ Date: 2026-12-16
 
    This document replaces draft-schemacommons-aaif.  The format was
    previously called the Autonomous Agent Interchange Format (AAIF).
-- **draft-singh-psi-agent-04** (new-draft, score 13, core_identity) [none]: [Binding Decisions and Settlements to Agent Action Records](https://datatracker.ietf.org/doc/draft-singh-psi-agent/) — This document extends [I-D.psi-agent-01], which records what a
-   software agent did.  A record of an action does not show who said the
-   work was to be done, what the model asked to do, what a policy engine
-   permitted, or what was paid.
-
-   This document defines four statements -- a mandate, a proposal, a
-   decision, and a settlement -- and the rules that bind them to a chain
-   of action records under one run identifier.  Each statement is signed
-   by its own party with its own key.  A verifier that holds the
-   statements can test, offline and without trusting the agent, whether
-   the action chain is unbroken, whether the decision that permitted it
-   was signed by a key other than the one named as the acting key, and
-   whether the amount settled lay inside the limit the mandate declared.
-
-   A valid envelope shows that identified parties made these statements
-   and that the statements have not changed since they were sealed.  It
-   does not show that any statement was correct, sufficient, lawful, or
-   true, and it makes no legal representation of any kind.
-
-   A further section defines a mapping from the records of an agent
-   audit trail -- agent identity, authorising principal, action
-   class, and outcome -- onto these statements, and the sealing of
-   such records into a PSI ledger and their independent verification
-   there.
 - **draft-zhang-opsawg-mcp-aiops-gap-02** (new-draft, score 13, authorization) [none]: [MCP for AIOps: Problem Statement and Gap Analysis](https://datatracker.ietf.org/doc/draft-zhang-opsawg-mcp-aiops-gap/) — AI agents are entering network operations both as consumers of
    operational data and as actors on device configuration.  The existing
    management plane -- NETCONF/YANG, RESTCONF, gNMI, SNMP, and vendor
@@ -2554,6 +2562,15 @@ Date: 2026-12-16
    framework, security mechanism, or implementation architecture.  It
    describes a structural constraint on the claims that can be supported
    when identity is not explicit at the interaction boundary.
+- **draft-ietf-scitt-receipts-ccf-profile-07** (new-draft, score 12, verifiable_claims) [scitt]: [CCF Profile for COSE Receipts](https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/) — This document defines a new verifiable data structure (VDS) type
+   (called CCF_LEDGER_SHA256) for COSE Receipts and the associated
+   inclusion and consistency proofs, whose design was initially
+   triggered by append-only logs produced by the Confidential Consortium
+   Framework (CCF) to provide tamper-evidence guarantees.
+
+   The Merkle Tree construction, wire format, and verification
+   algorithms defined in this document can be used by any Transparency
+   Service implementing the CCF_LEDGER_SHA256 VDS.
 - **draft-malakar-pamp-architecture-00** (new-draft, score 12, core_identity) [none]: [Private Asynchronous Messaging Protocol (PAMP): Architecture and Threat Model](https://datatracker.ietf.org/doc/draft-malakar-pamp-architecture/) — This document describes the architecture of the Private Asynchronous
    Messaging Protocol (PAMP), a messaging protocol designed for
    asynchronous delivery over any bearer, with no accounts at the
@@ -2748,7 +2765,7 @@ Date: 2026-12-16
    28-31, 32-33) of the application.  The terminology section is
    identical in all three parts.  Patent applications are pending; no
    patent grant is asserted.
-- **draft-intra-handshake-fail-69** (new-draft, score 11, trust_infrastructure) [none]: [Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-145829, CVE-2026-33697, CVE-2026-108361 and others)](https://datatracker.ietf.org/doc/draft-intra-handshake-fail/) — This Internet-Draft is a work-in-progress based on several research
+- **draft-intra-handshake-fail-70** (new-draft, score 11, trust_infrastructure) [none]: [Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-109359, CVE-2026-33697, CVE-2026-108361 and others)](https://datatracker.ietf.org/doc/draft-intra-handshake-fail/) — This Internet-Draft is a work-in-progress based on several research
    papers, such as [ID-Crisis], [Intra-handshake.fail], [TLS-RA],
    [EarlyAttestationBleed], [EarlyAttestationTschuess] (EAT), and some
    ongoing research.  As presented in [EarlyAttestationTschuess] (EAT),
@@ -2783,27 +2800,30 @@ Date: 2026-12-16
    [CVE-2026-92701] of CVSS 9.1, [CVE-2026-92702] of CVSS 9.1,
    [CVE-2026-108362] of CVSS 9.1, [CVE-2026-119344] of CVSS 9.1,
    [CVE-2026-145829] of CVSS 9.1, CVE-2026-137019 (https://www.cve.org/
-   CVERecord?id=CVE-2026-137019) of CVSS 9.1, CVE-2026-137021
+   CVERecord?id=CVE-2026-137019) of CVSS 9.1, [CVE-2026-109359] of CVSS
+   8.7, [CVE-2026-109358] of CVSS 8.5, CVE-2026-137021
    (https://www.cve.org/CVERecord?id=CVE-2026-137021) of CVSS 8.2, CVE-
    2026-137026 (https://www.cve.org/CVERecord?id=CVE-2026-137026) of
    CVSS 7.7, [CVE-2026-33697] of CVSS 7.5, CVE-2026-137024
    (https://www.cve.org/CVERecord?id=CVE-2026-137024) of CVSS 7.5, CVE-
    2026-137025 (https://www.cve.org/CVERecord?id=CVE-2026-137025) of
-   CVSS 7.5, CVE-2026-137022 (https://www.cve.org/CVERecord?id=CVE-
-   2026-137022) of CVSS 7.4, [CVE-2026-108361] of CVSS 7.2,
-   [CVE-2026-119345] of CVSS 7.2, [CVE-2026-129092] of CVSS 7.0, CVE-
-   2026-137020 (https://www.cve.org/CVERecord?id=CVE-2026-137020) of
-   CVSS 6.5, CVE-2026-137023 (https://www.cve.org/CVERecord?id=CVE-
-   2026-137023) of CVSS 6.3, CVE-2026-137027 (https://www.cve.org/
-   CVERecord?id=CVE-2026-137027) of CVSS 5.3, CVE-2026-137028
-   (https://www.cve.org/CVERecord?id=CVE-2026-137028) of CVSS 4.4, CVE-
+   CVSS 7.5, [CVE-2026-151949] of CVSS 7.5, [CVE-2026-152000] of CVSS
+   7.5, [CVE-2026-152001] of CVSS 7.5, CVE-2026-137022
+   (https://www.cve.org/CVERecord?id=CVE-2026-137022) of CVSS 7.4,
+   [CVE-2026-108361] of CVSS 7.2, [CVE-2026-119345] of CVSS 7.2,
+   [CVE-2026-129092] of CVSS 7.0, CVE-2026-137020 (https://www.cve.org/
+   CVERecord?id=CVE-2026-137020) of CVSS 6.5, [CVE-2026-152004] of CVSS
+   6.5, CVE-2026-137023 (https://www.cve.org/CVERecord?id=CVE-
+   2026-137023) of CVSS 6.3, [CVE-2026-152002] of CVSS 5.5, CVE-
+   2026-137027 (https://www.cve.org/CVERecord?id=CVE-2026-137027) of
+   CVSS 5.3, CVE-2026-137028 (https://www.cve.org/CVERecord?id=CVE-
+   2026-137028) of CVSS 4.4, [CVE-2026-152003] of CVSS 4.3, CVE-
    2026-137030 (https://www.cve.org/CVERecord?id=CVE-2026-137030) of
    CVSS 4.2, CVE-2026-137029 (https://www.cve.org/CVERecord?id=CVE-
-   2026-137029) of CVSS 3.7 and 21 GitHub Security Advisories (GHSAs)
-   against early attestation ecosystem in the process of getting CVE
-   IDs, which provide substantial technical evidence of how the broader
-   early attestation ecosystem, including
-   [I-D.fossati-tls-attestation-10] and
+   2026-137029) of CVSS 3.7 and 38 more expected CVEs in process against
+   early attestation ecosystem in the process of getting CVE IDs, which
+   provide substantial technical evidence of how the broader early
+   attestation ecosystem, including [I-D.fossati-tls-attestation-10] and
    [I-D.fossati-seat-early-attestation], fails in practice, even
    *without physical access* to the *desired* machine in our formal
    security analysis.  Moreover, since continuous attestation is
@@ -2816,19 +2836,20 @@ Date: 2026-12-16
    reproducibility, extensibility, and review, and have been
    acknowledged by many relevant stakeholders.  Currently, there is *one
    CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of
-   CVSS 8.2, one CVE of CVSS 7.7, three CVEs of CVSS 7.5, one CVE of
-   CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, one CVE of CVSS
-   6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.3, one CVE of CVSS 4.4,
-   one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 21 GHSAs published
-   awaiting CVE IDs against the broader early attestation covering all
-   layers of the ecosystem up to the application*. The research papers
-   on these are currently either under submission or being prepared for
-   submission.  The artifacts of these papers will be shared with the
-   community under Apache-2.0 license for reproducibility,
-   extensibility, and review.  Based on our work, as noted above, most
-   implementations of early attestation have been archived, withdrawn,
-   or moved to post-handshake attestation.  In our analysis
-   [Intra-handshake.fail-repo], [ID-Crisis-repo], and
+   CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS
+   7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2,
+   one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one
+   CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of
+   CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 38 more
+   expected CVEs in process against the broader early attestation
+   covering all layers of the ecosystem up to the application*. The
+   research papers on these are currently either under submission or
+   being prepared for submission.  The artifacts of these papers will be
+   shared with the community under Apache-2.0 license for
+   reproducibility, extensibility, and review.  Based on our work, as
+   noted above, most implementations of early attestation have been
+   archived, withdrawn, or moved to post-handshake attestation.  In our
+   analysis [Intra-handshake.fail-repo], [ID-Crisis-repo], and
    [EarlyAttestationTschuess] (EAT) and based on discussions in the CCC
    Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several
    other forums, the two other implementations of early attestation
@@ -2959,6 +2980,25 @@ Date: 2026-12-16
    provider can verify the evidence for an installment, and the
    marketplace can rerun the agreed verifiers in a sandbox if acceptance
    is disputed.  A2C neither holds nor transfers funds.
+- **draft-bioku-agent-delegated-signin-00** (new-draft, score 10, verifiable_claims) [none]: [Delegated Sign-In for AI Agents Acting on Behalf of Users](https://datatracker.ietf.org/doc/draft-bioku-agent-delegated-signin/) — AI agents increasingly act for people on websites and online services
+   that those agents do not operate.  Today they usually do so by using
+   the person's password or browser session, so the website cannot
+   distinguish the agent from the person, cannot limit what the agent
+   does, and the person cannot stop the agent without also locking
+   themselves out.
+
+   This document describes a deployed pattern in which a Delegation
+   Server issues an agent a short-lived credential that is bound to a
+   single relying party and contains no personal data.  The relying
+   party verifies the credential with the Delegation Server on every
+   use, learns which agent is acting and on whose behalf (through
+   pairwise identifiers), and retrieves only the personal details the
+   person consented to share.  The person can withdraw permission at any
+   time, with effect at the next verification.  The document specifies a
+   browser mode based on short-lived sign-in codes bound to the relying
+   party's verified domain, and an HTTP mode based on bearer
+   presentation, and it discusses the security and privacy properties
+   and known limitations of the approach.
 - **draft-das-hardware-execution-authority-00** (new-draft, score 10, trust_infrastructure) [none]: [Hardware-Rooted Execution Authority in Heterogeneous Semiconductor Systems: Native Acceptance, Physical Closure and Independent Effect Release](https://datatracker.ietf.org/doc/draft-das-hardware-execution-authority/) — Public disclosure records (Zenodo, 10 December 2026):
 
    https://zenodo.org/records/25034137
@@ -3197,7 +3237,7 @@ Date: 2026-12-16
    authoritative for, how scanner decisions relate to the responsibility
    an SMTP server accepts when it accepts a message, and the security
    model.  It defines no message formats and no transport.
-- **draft-garg-audit-authorization-in-force-01** (new-draft, score 10, authorization) [none]: [Evidence for Evaluating Changing Authorization: A Payments Case](https://datatracker.ietf.org/doc/draft-garg-audit-authorization-in-force/) — An architecture proposed for auditing agent delegation and
+- **draft-garg-audit-authorization-in-force-02** (new-draft, score 10, authorization) [none]: [Evidence for Evaluating Changing Authorization: A Payments Case](https://datatracker.ietf.org/doc/draft-garg-audit-authorization-in-force/) — An architecture proposed for auditing agent delegation and
    interactions describes reconstructing authorization state from an
    ordered sequence of authorization transition records.  This document
    examines a bank transfer initiated by an agent under a payer's
@@ -3640,6 +3680,14 @@ Date: 2026-12-16
    application to obtain access on its own behalf.  This specification
    replaces and obsoletes the OAuth 2.0 Authorization Framework
    described in RFC 6749 and the Bearer Token Usage in RFC 6750.
+- **draft-ietf-sidrops-aspa-profile-33** (new-draft, score 9, authorization) [sidrops]: [A Profile for Autonomous System Provider Authorization](https://datatracker.ietf.org/doc/draft-ietf-sidrops-aspa-profile/) — This document defines a Cryptographic Message Syntax (CMS) protected
+   content type for Autonomous System Provider Authorization (ASPA)
+   objects for use with the Resource Public Key Infrastructure (RPKI).
+   Through a digitally signed ASPA object the issuer (i.e., the holder
+   of an Autonomous System identifier) can authorize one or more other
+   Autonomous Systems (ASes) as its transit providers.  When validated,
+   an ASPA object's eContent can be used for detection and mitigation of
+   route leaks.
 - **draft-janbjer-div-03** (new-draft, score 9, authorization) [none]: [Deterministic Intent Verification (DIV) Protocol Specification](https://datatracker.ietf.org/doc/draft-janbjer-div/) — This document specifies Deterministic Intent Verification (DIV), a
    transport-independent format for signed action approvals and their
    offline verification.  A relying party reconstructs the signed
@@ -3993,6 +4041,26 @@ Date: 2026-12-16
    current connection.  It verifies a proof binding the grant to that
    connection, checks the request against the grant and local policy,
    and returns an assertion on success.
+- **draft-rehfeld-apix-core-08** (new-draft, score 8, adjacent_watchlist) [none]: [API Index (APIX): Core Infrastructure for Autonomous Agent Service Discovery](https://datatracker.ietf.org/doc/draft-rehfeld-apix-core/) — The internet was designed for human actors.  Its discovery
+   infrastructure — search engines, directories, and hyperlinked
+   documents — assumes a human reading and navigating.  Autonomous
+   agents (bots) operating on the internet today face a structural gap:
+   there is no machine-native, globally accessible index of services
+   they can consume.
+
+   This document defines the core infrastructure of the *API Index
+   (APIX)*: a HATEOAS-based, globally accessible, commercially
+   sustainable service discovery infrastructure designed for autonomous
+   agents as its primary consumers.  It specifies the governance model,
+   the three-dimensional trust model, the APIX Manifest (APM) base
+   format, commercial onboarding and sanctions compliance, the supply-
+   side funding model, and the base Index API.  These elements are
+   shared across all APIX service types.
+
+   Profile documents extend this core for specific service categories:
+   the APIX Services Profile (draft-rehfeld-apix-services-05) defines
+   the web API and bot service profile; the APIX IoT Device Profile
+   (draft-rehfeld-apix-iot-05) defines the IoT device profile.
 - **draft-xiang-ai-tool-discovery-00** (new-draft, score 8, ai_infrastructure) [none]: [AI Tool Discovery via a Well-Known URI](https://datatracker.ietf.org/doc/draft-xiang-ai-tool-discovery/) — This document defines a standard machine-readable self-description
    file that a website offering an artificial intelligence (AI) tool or
    service publishes at the well-known URI /.well-known/ai-tool.json.
@@ -5016,22 +5084,6 @@ Date: 2026-12-16
    official registers, such as WIPO PATENTSCOPE and the Indian Patent
    Office.  This notice does not assert claim coverage of every
    mechanism, priority entitlement or patentability.
-- **draft-davidben-lamps-turducken-certs-03** (new-draft, score 6, core_identity) [lamps]: [Fitting Other Witnesses in Legacy Certificates](https://datatracker.ietf.org/doc/draft-davidben-lamps-turducken-certs/) — This document defines a mechanism to embed one or more alternate
-   certificates within a single outer certificate.  The outer
-   certificate remains parseable to a legacy relying party that is
-   unaware of this specification.  Each alternate certificate certifies
-   the same subject information, but with a different issuer.  This can
-   be used to help TLS on the Web transition securely to post-quantum
-   authentication, as well as other PKI transitions with similar
-   constraints.
-- **draft-eap-psk-256-02** (new-draft, score 6, core_identity) [none]: [EAP-PSK-256: A 256-Bit Pre-Shared-Key EAP Method](https://datatracker.ietf.org/doc/draft-eap-psk-256/) — This document specifies EAP-PSK-256, a lightweight pre-shared key EAP
-   method providing mutual authentication and a protected channel for
-   key distribution or the transfer of arbitrary-sized data.  In its
-   standard authentication mode it preserves the four-message exchange
-   defined in [EAP-PSK] while introducing 256-bit keys instead of
-   128-bit key size, a NIST [SP800-108] key derivation function with
-   identity and method context binding, and key derivation mechanisms
-   that incorporate contributions from both peers.
 - **draft-farrel-dawn-terminology-08** (new-draft, score 6, agent_identity) [none]: [Terminology for the Discovery of Agents With Names (DAWN)](https://datatracker.ietf.org/doc/draft-farrel-dawn-terminology/) — The proliferation of distributed Artificial Intelligence (AI) systems
    and agents has created a need for interoperable mechanisms for
    components of AI systems to discover each other using a name-based
@@ -5227,6 +5279,17 @@ Date: 2026-12-16
    email.  The log builds on the transparency service and receipts of
    the IETF supply chain integrity work, and on the ~handle tiers and
    the alter URI scheme.
+- **draft-rehfeld-apix-iot-05** (new-draft, score 6, core_identity) [none]: [APIX IoT Device Profile: Discovery and Presence for Connected Device Services](https://datatracker.ietf.org/doc/draft-rehfeld-apix-iot/) — This document defines the APIX IoT Device Profile: an extension to
+   the APIX Core Infrastructure specification that enables discovery and
+   presence management for physical connected devices.  It specifies the
+   two-layer discoverability model (public device class, private device
+   instance), the presence signal protocol, device instance token
+   management, device class lifecycle, hub-mediated presence, ownership
+   transfer, and the data retention and privacy rules applicable to
+   device instance records.  Autonomous agents that implement this
+   profile can discover device capabilities at the class layer without
+   any authentication, and retrieve live instance endpoint data at the
+   instance layer subject to owner-granted authorisation.
 - **draft-ruas-pqsm-01** (new-draft, score 6, core_identity) [none]: [PQSM: Post-Quantum Sealed Messaging](https://datatracker.ietf.org/doc/draft-ruas-pqsm/) — This document specifies Post-Quantum Sealed Messaging (PQSM), an
    asynchronous message protocol for peer-to-peer networks in which
    nodes exchange messages through untrusted relays.  Each PQSM message
@@ -5259,33 +5322,6 @@ Date: 2026-12-16
    binding.  This protocol is transport-agnostic and complements JIS
    [JIS], the MUX Status Frame [MUX], the Semantic Surface Manifest
    [SSM], and TIBET provenance [TIBET].
-- **draft-vandemeent-tibet-provenance-03** (new-draft, score 6, trust_infrastructure) [none]: [TIBET: Transaction/Interaction-Based Evidence Trail](https://datatracker.ietf.org/doc/draft-vandemeent-tibet-provenance/) — This document defines TIBET (Transaction/Interaction-Based Evidence
-   Trail), a data model and protocol for constructing cryptographically
-   linked provenance chains over interactions between autonomous agents,
-   human actors, and automated processes.  A TIBET token captures four
-   dimensions of provenance: content (ERIN), references (ERAAN), context
-   (EROMHEEN), and intent (ERACHTER).  Tokens are cryptographically
-   signed, hash-chained, and designed for append-only storage.  TIBET is
-   transport-agnostic and encoding-flexible, with JSON over HTTPS as the
-   baseline serialization.  This document specifies the token data
-   model, chain semantics, canonicalization rules, verification
-   procedures, and integration points with companion protocols JIS
-   [JIS], UPIP [UPIP], RVP [RVP], and AINS [AINS].
-- **draft-wright-agent-authority-record-00** (new-draft, score 6, authorization) [none]: [Agent Authority at the Moment of Action: a Verdict Record Profile](https://datatracker.ietf.org/doc/draft-wright-agent-authority-record/) — This document defines a verdict record whose rule states what signed
-   and witnessed items show about one question.  Did an agent hold its
-   principal's authority at the moment it acted?  It defines the signed
-   items that the answer rests on, and two rules that any checker can
-   run again on them.  The items are the grant, any revocation,
-   statements by the principal and by the relying party, and the events
-   of the act.  Time-stamp tokens from authorities that the checker
-   trusts give a time no later than which each item existed.  Through
-   the member after, an item can also show a time no earlier than which
-   it was made.  The first rule gives one of four results.  They are
-   within authority, outside authority, undecided with a named reason,
-   and the relying party's statement that the principal's key
-   authenticated the act.  Where the items do not show the order of two
-   events, the result is undecided.  The second rule tests whether the
-   relying party's list of acts after a revocation omits an act.
 - **draft-das-bounded-authorization-replay-windows-00** (new-draft, score 5, authorization) [none]: [Bounded Replay Windows and Protected Authorization-Consumption Accounting](https://datatracker.ietf.org/doc/draft-das-bounded-authorization-replay-windows/) — Finite authorization-consumption storage must not restore previously
    consumed permission.  This profile examines the disclosed high-water
    and bitmap alternative, including conservative denial of delayed
@@ -5459,6 +5495,33 @@ Date: 2026-12-16
    is test-only and fully published in this document, so that every
    vector can be recomputed independently.  This document defines no new
    protocol behavior.
+- **draft-qiu-ntpv5-root-time-source-alignment-01** (new-draft, score 5, trust_infrastructure) [none]: [Root Time Source Alignment Signature and Transport Protocol for NTPv5](https://datatracker.ietf.org/doc/draft-qiu-ntpv5-root-time-source-alignment/) — This document defines an NTPv5 extension that turns a time value's
+   provenance from a _claim_ into _evidence_. A pre-trusted Root Time
+   Source attests that a given time service instance's clock has been
+   checked for alignment against the Root Time Source's time reference;
+   that instance then signs the time value itself.  A client holding
+   only the root public key verifies both signatures offline, so it can
+   tell a time value that carries verifiable provenance apart from one
+   that merely claims it.
+
+   The extension deliberately does one thing and no more: it proves
+   _where a signed time value came from_. It does not adjust clocks, it
+   does not rate sources, and it has no revocation -- a signed proof is
+   unilateral, it exists once signed.  It is opt-in, uses two extension
+   fields (RTSAS-Request and RTSAS-Response), and touches nothing in the
+   core protocol.
+- **draft-rehfeld-apix-services-05** (new-draft, score 5, adjacent_watchlist) [none]: [APIX Services Profile: Discovery Infrastructure for Web API and Bot Services](https://datatracker.ietf.org/doc/draft-rehfeld-apix-services/) — This document defines the APIX Services Profile: an extension to the
+   APIX Core Infrastructure specification that enables discovery and
+   automated verification of web API and bot-consumable services.  It
+   specifies the APM field set for API services, the APIX Spider
+   verification protocol, liveness monitoring configuration, search and
+   filter query semantics, payment-gating discovery and the scheme-
+   agnostic gate-delegation verification contract, and the service
+   record schemas (Level 1 summary and Level 2 full record) returned to
+   consuming agents.  Autonomous agents that implement this profile can
+   discover API services globally from a single entry point, evaluate
+   their trust posture without any out-of-band knowledge, and select
+   services that satisfy their own Trust Policy.
 - **draft-sato-soos-cap-rrs-op-00** (new-draft, score 5, agent_identity) [none]: [Constitutional AI Protocol -- Operational Plan and Procedure Records (CAP-RRS-OP)](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/) — Organizations run on operational content as well as on law:
    disaster management plans, standard operating procedures, incident
    playbooks and factory work rules.  AI agents operating inside those
@@ -5497,22 +5560,6 @@ Date: 2026-12-16
    replenishment queue, and obtain short-lived session tokens for
    headless browser automation without Provider-side agent
    orchestration.
-- **draft-wright-payment-verdict-intent-00** (new-draft, score 5, core_identity) [none]: [The "verdict" Intent for the HTTP Payment Authentication Scheme](https://datatracker.ietf.org/doc/draft-wright-payment-verdict-intent/) — This document defines the "verdict" intent for the HTTP Payment
-   authentication scheme.  Under this intent, a payment method reserves
-   the payer's funds.  It pays them to the payee only on a verdict
-   record that a named verifier writes on a claim about the payee's
-   work.  The record does not show that the claim is true.  A checker
-   must report the record's state as "released", and the record's result
-   must equal the result that the request states.  The method checker
-   can report a record as released, with a result that is neither the
-   pass result nor a declining result.  Such a record ends the
-   reservation, and the funds return to the payer.  For a stated window
-   after settlement, a later version of the record can withdraw the
-   payment.  The verifier must be neither the payer nor the payee.  A
-   request can also name the issuer of an authority record, on whether
-   the paying agent held its principal's authority.  Such a record can
-   end the reservation before settlement, or withdraw the payment after
-   it.
 - **draft-correa-oauth-aat-flow-labels-03** (new-draft, score 4, adjacent_watchlist) [none]: [Flow Labels for Attenuating Agent Tokens](https://datatracker.ietf.org/doc/draft-correa-oauth-aat-flow-labels/) — An agent that reads content an attacker wrote (a mail, a web page, a
    tool's output) and then acts (sends, writes, pays) can be steered by
    that content.  Delegation tokens bound how much authority an agent
@@ -6017,6 +6064,7 @@ Date: 2026-12-16
 
 ## Adjacent / watchlist
 
+- **draft-aai-agent-accessibility-00** (new-draft, score 3, agent_identity) [none]: [Accessibility Considerations for Agentic Interaction Protocols](https://datatracker.ietf.org/doc/draft-aai-agent-accessibility/) — Autonomous agents exchange structured messages with user agents while performing multi-step tasks on a user's behalf.  When the user relies on a screen reader, speech input, keyboard-only operation, gaze input or screen magnification, three message-level properties determine whether the interaction remains usable: an explicit status announcement for long silent execution phases, a confirmation token before destructive actions, and a negotiated equivalent fallback when the visual channel is unavailable.  This document describes these three properties as accessibility considerations for agentic interaction protocols and maps them to the corresponding W3C WCAG 2.2 success criteria.  It does not define a benchmark, a scoring rubric, or a conformance certification; those are described in a separate technical report.
 - **draft-artamokhov-dawn-marketplace-discovery-04** (new-draft, score 3, adjacent_watchlist) [none]: [A Discovery Document and Signed Catalogue for Capability Marketplaces](https://datatracker.ietf.org/doc/draft-artamokhov-dawn-marketplace-discovery/) — This document defines a JSON discovery document, served at a well-
    known URI, that tells a client where a capability index publishes its
    catalogue and which protocol versions the index serves, and
@@ -6036,7 +6084,7 @@ Date: 2026-12-16
    operation must leave behind.  This document names the enforcement
    point and the check that fails for each rule, so that an implementer
    can reproduce the behaviour from the rules alone.
-- **draft-borror-nntp3-04** (new-draft, score 3, core_identity) [none]: [Network News Transfer Protocol 3.0 (NNTP 3.0)](https://datatracker.ietf.org/doc/draft-borror-nntp3/) — This document describes a client-server protocol for threaded
+- **draft-borror-nntp3-05** (new-draft, score 3, core_identity) [none]: [Network News Transfer Protocol 3.0 (NNTP 3.0)](https://datatracker.ietf.org/doc/draft-borror-nntp3/) — This document describes a client-server protocol for threaded
    discussions on an independently operated server.  An operator can
    admit people to the server without a public directory or an external
    identity provider.  Every account can read and post in every group on
@@ -6253,6 +6301,14 @@ Date: 2026-12-16
    Feedback Subtypes and associated Feedback Sub-TLVs.  These extensions
    enable a receiving BGP speaker to transmit fine-grained, closed-loop
    feedback to a peer without tearing down the BGP session.
+- **draft-hashimoto-cfrg-deniable-sigs-00** (new-draft, score 3, core_identity) [none]: [Post-Quantum Two-User Ring Signatures for Deniable Authentication](https://datatracker.ietf.org/doc/draft-hashimoto-cfrg-deniable-sigs/) — This document specifies post-quantum two-user ring signature schemes
+   for deniable authentication: FalconRS, built from Falcon, and MayoRS,
+   built from MAYO.  A sender signs a message for a ring that contains
+   the public keys of the sender and of the recipient.  The signature
+   convinces the recipient that the sender signed the message.  On the
+   other hand, the signature does not convince a third party because the
+   recipient could have produced the signature, thereby realizing
+   deniable authentication.
 - **draft-housley-lamps-rfc3161-update-03** (new-draft, score 3, adjacent_watchlist) [lamps]: [Update to the Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)](https://datatracker.ietf.org/doc/draft-housley-lamps-rfc3161-update/) — This document updates RFC 3161.  It adds a requirement to ensure that
    the id-ct-TSTInfo content type is used to align with the best
    practices for signed attributes with CMS signed-data.  In addition,
@@ -6286,6 +6342,24 @@ Date: 2026-12-16
    size reduction.  CORECONF extends the set of YANG based protocols,
    NETCONF and RESTCONF, with the capability to manage constrained
    devices and networks.
+- **draft-ietf-dkim-dkim2-spec-10** (new-draft, score 3, adjacent_watchlist) [dkim]: [DomainKeys Identified Mail Signatures v2 (DKIM2)](https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-spec/) — DomainKeys Identified Mail v2 (DKIM2) permits the owner of a signing
+   domain to document that they have handled an email message by
+   associating their domain with the message.  This is achieved by
+   providing a hash value that has been calculated on the current
+   contents of the message and then applying a cryptographic signature
+   that covers the hash values and other details about the transmission
+   of the message.  Verification is performed by querying an entry
+   within the signing domain's DNS space to retrieve an appropriate
+   public key.  As a message is transferred from author to recipient,
+   systems that alter the body or header fields will provide details of
+   their changes and calculate new hash values.  Further signatures will
+   be added to provide a "chain" that receivers can validate.  This
+   permits verifiers to identify the nature of changes made by
+   intermediaries and apply a reputation to the systems that made
+   changes.  DKIM2 also allows recipients to detect when messages have
+   been unexpectedly "replayed" and will ensure that Delivery Status
+   Notifications are only sent to entities that were involved in the
+   transmission of a message.
 - **draft-ietf-dtn-bpsec-cose-22** (new-draft, score 3, verifiable_claims) [dtn]: [Bundle Protocol Security (BPSec) COSE Context](https://datatracker.ietf.org/doc/draft-ietf-dtn-bpsec-cose/) — This document defines a security context suitable for using CBOR
    Object Signing and Encryption (COSE) algorithms within Bundle
    Protocol Security (BPSec) integrity and confidentiality blocks.  A
@@ -6329,16 +6403,6 @@ Date: 2026-12-16
    data per RFC 9195 so that an Energy Management System can learn a
    platform's Power State capabilities before the equipment is deployed
    or even powered on.
-- **draft-ietf-green-power-and-energy-yang-07** (new-draft, score 3, adjacent_watchlist) [green]: [Power and Energy YANG Module](https://datatracker.ietf.org/doc/draft-ietf-green-power-and-energy-yang/) — This document defines a YANG data model for Power and Energy
-   monitoring and control of devices within or connected to
-   communication networks.  For each Energy Object of a device, the data
-   model reports the Power and Energy that it receives and provides,
-   together with the accuracy of these values, as well as its Nameplate
-   Power, its Power State, its certifications, and its relationships
-   with other Energy Objects.  It also allows an administrator or a
-   controller to request a Power State or a Power Cap. Its identities,
-   types, and groupings can be reused by other data models, for example
-   on a controller.
 - **draft-ietf-ivy-network-inventory-yang-22** (new-draft, score 3, adjacent_watchlist) [ivy]: [A Base YANG Data Model for Network Inventory](https://datatracker.ietf.org/doc/draft-ietf-ivy-network-inventory-yang/) — This document defines a base YANG data model for reporting network
    inventory.
 
@@ -6357,6 +6421,22 @@ Date: 2026-12-16
    of Internet traffic over HTTP.  This document describes the
    architectural principles behind MASQUE, and the properties that
    MASQUE can provide.
+- **draft-ietf-sidrops-pqc-rpki-00** (new-draft, score 3, authorization) [sidrops]: [Post-Quantum Signature Experiments and Migration Considerations for the Resource Public Key Infrastructure (RPKI)](https://datatracker.ietf.org/doc/draft-ietf-sidrops-pqc-rpki/) — This document reports experiments with post-quantum signature
+   algorithms and analyzes migration approaches for the Resource Public
+   Key Infrastructure (RPKI).  The experiments compare classical, post-
+   quantum, and composite signature candidates; generate and validate
+   RPKI-profiled certificate, CRL, manifest, and ROA test objects;
+   compare separately produced Current Suite and Next Suite validation
+   outputs; and demonstrate an experimental Mixed Tree.  The evaluation
+   also models an idealized parallel-publication footprint and estimates
+   RRDP delta and snapshot response-body sizes from captured RPKI data.
+   The results identify implementation, interoperability, repository-
+   distribution, and operational questions that need to be resolved
+   before a production algorithm profile or transition procedure can be
+   specified.  This document is informational.  It does not update RFC
+   7935 or RFC 6916, define a new RPKI algorithm profile, or authorize
+   the use of the evaluated algorithms or Mixed Tree migration in the
+   production RPKI.
 - **draft-ietf-teas-nrp-yang-07** (new-draft, score 3, adjacent_watchlist) [teas]: [YANG Data Models for Network Resource Partitions (NRPs)](https://datatracker.ietf.org/doc/draft-ietf-teas-nrp-yang/) — RFC 9543 describes a framework for Network Slices in networks built
    from IETF technologies.  In this framework, the network resource
    partition (NRP) is introduced as a collection of network resources
@@ -6537,10 +6617,6 @@ Date: 2026-12-16
    defining its own, and it specifies the semantics of the token's
    named-human binding, including a subject-to-enrollment check whose
    absence this profile makes a refusal.
-- **draft-vasters-json-structure-relations-01** (new-draft, score 3, core_identity) [none]: [JSON Structure: Relations](https://datatracker.ietf.org/doc/draft-vasters-json-structure-relations/) — This document is an extension to JSON Structure Core.  It defines
-   keywords for modeling relationships and associations between objects
-   in JSON Structure schemas, including the identity, relations,
-   targettype, cardinality, scope, and qualifiertype keywords.
 - **draft-westphal-lsr-isis-database-checksumming-04** (new-draft, score 3, adjacent_watchlist) [none]: [IS-IS Database Fingerprinting](https://datatracker.ietf.org/doc/draft-westphal-lsr-isis-database-checksumming/) — In large IS-IS networks it is useful to quickly verify whether the
    link-state databases on all routers have synchronized properly and to
    derive a rough metric of flooding diffusion behavior.  This document
@@ -7049,7 +7125,7 @@ Date: 2026-12-16
    SHA-256 measurement digest sealed with Ed25519 (RFC 8032), enabling
    hardware-verifiable service-level compliance and reproducible
    execution verification across heterogeneous accelerators.
-- **draft-borror-nntp3-federation-04** (new-draft, score 1, core_identity) [none]: [NNTP 3.0 Public Federation](https://datatracker.ietf.org/doc/draft-borror-nntp3-federation/) — This document specifies an optional protocol for independent news
+- **draft-borror-nntp3-federation-05** (new-draft, score 1, core_identity) [none]: [NNTP 3.0 Public Federation](https://datatracker.ietf.org/doc/draft-borror-nntp3-federation/) — This document specifies an optional protocol for independent news
    servers to serve the same threaded discussion.  Each operator
    controls local accounts, moderation, and storage.  Only public
    servers can participate.  They exchange signed articles and files
@@ -7150,23 +7226,12 @@ Date: 2026-12-16
    an evaluative judgement about an identified party without safeguards
    for notification, remediation, and contestation is not a safe
    practice.
-- **draft-borror-nntp3-https-03** (new-draft, score 0, ignored_after_review) [none]: [NNTP 3.0 over HTTPS](https://datatracker.ietf.org/doc/draft-borror-nntp3-https/) — This document defines an optional HTTPS interface for discussion
+- **draft-borror-nntp3-https-04** (new-draft, score 0, ignored_after_review) [none]: [NNTP 3.0 over HTTPS](https://datatracker.ietf.org/doc/draft-borror-nntp3-https/) — This document defines an optional HTTPS interface for discussion
    servers using NNTP 3.0.  It maps each reader operation to an HTTP
    request and describes how a gateway can serve web clients using a
    native upstream connection.  Clients can change interfaces while
    preserving access checks, private read state, and publication retry
    semantics.
-- **draft-borshchahivskyi-httpbis-preview-01** (new-draft, score 0, ignored_after_review) [none]: [The Preview HTTP Response Header Field](https://datatracker.ietf.org/doc/draft-borshchahivskyi-httpbis-preview/) — Many applications display a "preview card" for a link: a title, a
-   short description and an image.  Today this information is obtained
-   by retrieving the full HTML representation of the linked resource and
-   extracting metadata from it.  This forces origin servers to generate
-   complete pages for clients that need only a few short strings.
-
-   This document defines the Preview HTTP response header field, a
-   Structured Field that carries link preview metadata, and describes
-   how it can be delivered in responses to HEAD requests so that preview
-   generators can obtain it without the origin server generating the
-   representation.
 - **draft-cheng-lsr-ospf-adjacency-suppress-07** (new-draft, score 0, ignored_after_review) [none]: [OSPF Adjacency Suppression](https://datatracker.ietf.org/doc/draft-cheng-lsr-ospf-adjacency-suppress/) — This document describes a mechanism for a router to instructs its
    neighbors to suppress advertising the adjacency to it until link-
    state database synchronization and LSA reoriginating are complete.
@@ -7288,6 +7353,14 @@ Date: 2026-12-16
    never clearly defined in the original SCEP draft.  This also provides
    separation of duties between keys used for SCEP messaging and keys
    used for certificate issuance.
+- **draft-hdong-dnsop-ml-dsa-mtl-dnssec-sigtag-ext-02** (new-draft, score 0, ignored_after_review) [none]: [Module-Lattice-Based Signatures with Merkle Tree Ladders (MTL-ML-DSA) for DNSSEC with SigTag Extension](https://datatracker.ietf.org/doc/draft-hdong-dnsop-ml-dsa-mtl-dnssec-sigtag-ext/) — This document describes a mechanism to reduce post-quantum
+   cryptographic (PQC) network transmission overhead when using Merkle
+   Tree Ladders (MTL) in DNS Security Extensions (DNSSEC).  This
+   document refers to this as SigTag and describes the use of EDNS(0) to
+   enable its use.  SigTag allows a client to indicate its knowledge of
+   a specific MTL ladder.  The DNS server can then use this signal to
+   determine if it can omit the underlying signed ladder in its
+   response, thereby reducing the message payload.
 - **draft-ietf-bess-ebgp-dmz-13** (new-draft, score 0, ignored_after_review) [bess]: [BGP link bandwidth extended community use cases](https://datatracker.ietf.org/doc/draft-ietf-bess-ebgp-dmz/) — BGP link bandwidth extended community provides a way to signal a
    value along with a BGP path that can be used to perform weighted
    load-balancing in multipath scenarios.  This document details various
@@ -7295,9 +7368,6 @@ Date: 2026-12-16
    describes local mechanisms to dynamically adjust the BGP link
    bandwidth value or the multipath weights based on different
    considerations.
-- **draft-ietf-bess-evpn-mcast-eeg-00** (new-draft, score 0, ignored_after_review) [bess]: [EVPN Multicast Forwarding for EVPN to EVPN Gateways](https://datatracker.ietf.org/doc/draft-ietf-bess-evpn-mcast-eeg/) — This document proposes an EVPN (Ethernet Virtual Private Network)
-   extension to allow IP multicast forwarding on Service Gateways that
-   interconnect two or more EVPN domains.
 - **draft-ietf-cats-metric-definition-16** (new-draft, score 0, ignored_after_review) [cats]: [CATS Metrics Definition](https://datatracker.ietf.org/doc/draft-ietf-cats-metric-definition/) — Computing-Aware Traffic Steering (CATS) is a traffic engineering
    approach that optimizes the steering of traffic to a service instance
    by considering the dynamic state of computing and network resources.
@@ -7312,6 +7382,22 @@ Date: 2026-12-16
 - **draft-ietf-cellar-codec-22** (new-draft, score 0, ignored_after_review) [cellar]: [Matroska Media Container Codec Specifications](https://datatracker.ietf.org/doc/draft-ietf-cellar-codec/) — This document defines the Matroska multimedia container codec
    mappings, including the codec ID, layout of data in a Block element
    and in an optional CodecPrivate element.
+- **draft-ietf-dkim-dkim2-dns-04** (new-draft, score 0, ignored_after_review) [dkim]: [Domain Name Specification for DKIM1 and DKIM2](https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-dns/) — DomainKeys Identified Mail (DKIM) permits the owner of a signing
+   domain to document that they have handled an email message by
+   associating their domain with the message.  One part of this involves
+   publishing a public key to a Domain Name System (DNS) record
+   associated with the domain.  Signing with the associated private key
+   establishes their connection to the message.  This document describes
+   how to find the relevant DNS record and how information is recorded
+   within it.
+
+   This document updates RFC 6376, which describes DKIM, by clarifying
+   the RSA public key format, by deprecating key record features that
+   have not turned out to be useful, and by defining two new key types
+   and a new signing algorithm.  It also describes which parts of the
+   key record are relevant to DomainKeys Identified Mail v2 (DKIM2) and
+   describes a new Domain Policy Record for DKIM2 that can hold domain-
+   wide settings.
 - **draft-ietf-dnsop-domain-verification-techniques-14** (new-draft, score 0, ignored_after_review) [dnsop]: [Domain Control Validation using DNS](https://datatracker.ietf.org/doc/draft-ietf-dnsop-domain-verification-techniques/) — Many application services on the Internet need to verify ownership or
    control of a domain in the Domain Name System (DNS).  The general
    term for this process is "Domain Control Validation", and it can be
@@ -7322,16 +7408,6 @@ Date: 2026-12-16
    to be verified.  There is wide variation in the details of these
    methods today.  This document provides some best practices to avoid
    known problems.
-- **draft-ietf-dnssd-uld-01** (new-draft, score 0, ignored_after_review) [dnssd]: [Providing Local Unicast DNS-SD Service on Infrastructure](https://datatracker.ietf.org/doc/draft-ietf-dnssd-uld/) — DNS Service Discovery provides several mechanisms whereby hosts can
-   discover and advertise services on an IP network.  Such discovery can
-   be done using Multicast DNS (mDNS) or DNS, and advertising can be
-   done with DNS-SD Service Registration Protocol (SRP) or mDNS.  This
-   document defines Unicast Local Discovery (ULD), a service that
-   combines an SRP registrar, a Discovery Proxy, and an Advertising
-   Proxy.  Hosts can use a ULD server to advertise and discover services
-   on the local link entirely via unicast SRP and DNS while remaining
-   interoperable with hosts that use mDNS.  This document updates RFC
-   6762 and RFC 8765.
 - **draft-ietf-ecrit-lost-planned-changes-19** (new-draft, score 0, ignored_after_review) [ecrit]: [Validation of Locations Around a Planned Change](https://datatracker.ietf.org/doc/draft-ietf-ecrit-lost-planned-changes/) — This document defines an extension to the Location to Service
    Translation (LoST) protocol (RFC5222) that allows a LoST server to
    notify a client of planned changes to location data.  This extension
@@ -7406,6 +7482,8 @@ Date: 2026-12-16
 - **draft-ietf-mailmaint-aprf-02** (new-draft, score 0, ignored_after_review) [mailmaint]: [Aggregate Performance Reporting](https://datatracker.ietf.org/doc/draft-ietf-mailmaint-aprf/) — Definition of an aggregate performance report format for email
    messaging, the means to discover target destinations, and a specified
    delivery method.
+- **draft-ietf-moq-cmsf-02** (new-draft, score 0, ignored_after_review) [moq]: [CMSF- a CMAF compliant implementation of MOQT Streaming Format](https://datatracker.ietf.org/doc/draft-ietf-moq-cmsf/) — This document updates MOQT Streaming Format by defining optional
+   syntax and semantics for carrying CMAF-packaged media.
 - **draft-ietf-netconf-yang-notifications-versioning-20** (new-draft, score 0, ignored_after_review) [netconf]: [Support of Versioning in YANG Notifications Subscriptions](https://datatracker.ietf.org/doc/draft-ietf-netconf-yang-notifications-versioning/) — This document defines a YANG module which extends the YANG-Push
    Subscription mechanism to enforce that particular revisions or
    semantic versions are used when configuring or establishing a
@@ -7427,7 +7505,10 @@ Discussion Venues
 - **draft-ietf-openpgp-external-secrets-04** (new-draft, score 0, ignored_after_review) [openpgp]: [OpenPGP External Secret Keys](https://datatracker.ietf.org/doc/draft-ietf-openpgp-external-secrets/) — This document defines a standard wire format for indicating that the
    secret component of an OpenPGP asymmetric key is stored externally,
    for example on a hardware device or other comparable subsystem.
-- **draft-ietf-pce-entropy-label-position-12** (new-draft, score 0, ignored_after_review) [pce]: [Path Computation Element Communication Protocol (PCEP) Extension for SR-MPLS Entropy Label Positions](https://datatracker.ietf.org/doc/draft-ietf-pce-entropy-label-position/) — The Entropy label (EL) can be used in the SR-MPLS data plane to
+- **draft-ietf-opsawg-ipfix-alt-mark-12** (new-draft, score 0, ignored_after_review) [opsawg]: [IP Flow Information Export (IPFIX) Alternate-Marking Information Elements](https://datatracker.ietf.org/doc/draft-ietf-opsawg-ipfix-alt-mark/) — This document specifies the IP Flow Information Export (IPFIX)
+   Information Elements (IEs) to export Alternate Marking measurement
+   data.
+- **draft-ietf-pce-entropy-label-position-13** (new-draft, score 0, ignored_after_review) [pce]: [Path Computation Element Communication Protocol (PCEP) Extension for SR-MPLS Entropy Label Positions](https://datatracker.ietf.org/doc/draft-ietf-pce-entropy-label-position/) — The Entropy label (EL) can be used in the SR-MPLS data plane to
    improve load-balancing and multiple Entropy Label Indicator (ELI)/EL
    pairs may be inserted in the SR-MPLS label stack as specified in
    RFC8662.
@@ -7476,14 +7557,23 @@ Note to Readers
    (https://github.com/quicwg/qlog).  Readers are advised to refer to
    the "editor's draft" at that URL for an up-to-date version of this
    document.
-- **draft-ietf-regext-rdap-extensions-20** (new-draft, score 0, ignored_after_review) [regext]: [RDAP Extensions](https://datatracker.ietf.org/doc/draft-ietf-regext-rdap-extensions/) — This document describes, clarifies and further specifies the usage of
-   extensions in RDAP.
+- **draft-ietf-regext-rdap-extensions-22** (new-draft, score 0, ignored_after_review) [regext]: [Registration Data Access Protocol (RDAP) Extensions](https://datatracker.ietf.org/doc/draft-ietf-regext-rdap-extensions/) — This document describes, clarifies, and further specifies the usage
+   of extensions in Registration Data Access Protocol (RDAP).
+
+   This document updates RFCs 7480, 9082, and 9083.
 - **draft-ietf-regext-rdap-jscontact-28** (new-draft, score 0, ignored_after_review) [regext]: [Using JSContact in Registration Data Access Protocol (RDAP) JSON Responses](https://datatracker.ietf.org/doc/draft-ietf-regext-rdap-jscontact/) — This document describes an RDAP extension which represents entity
    contact information in JSON responses using JSContact.
 - **draft-ietf-rtgwg-vrrp-bfd-p2p-06** (new-draft, score 0, ignored_after_review) [rtgwg]: [Fast failure detection in VRRP with Point-to-Point BFD](https://datatracker.ietf.org/doc/draft-ietf-rtgwg-vrrp-bfd-p2p/) — This document describes how Point-to-Point Bidirectional Forwarding
    Detection (BFD) can support sub-second detection of an Active Router
    failure in the Virtual Router Redundancy Protocol (VRRP).  This
    document updates RFC 9568.
+- **draft-ietf-satp-core-18** (new-draft, score 0, ignored_after_review) [satp]: [Secure Asset Transfer Protocol (SATP) Core](https://datatracker.ietf.org/doc/draft-ietf-satp-core/) — This memo describes the Secure Asset Transfer Protocol (SATP) for
+   digital assets.  SATP is a protocol that operates between two
+   gateways and transfers a digital asset from one gateway to another,
+   each representing its corresponding digital asset network.  The
+   protocol establishes a secure channel between the endpoints and
+   implements a 2-phase commit (2PC) to ensure the properties of
+   transfer atomicity, consistency, isolation, and durability.
 - **draft-ietf-scone-applicability-manageability-04** (new-draft, score 0, ignored_after_review) [scone]: [Manageability and Operational Considerations for SCONE](https://datatracker.ietf.org/doc/draft-ietf-scone-applicability-manageability/) — This document describes the manageability and operational
    considerations for network operators for providing throughput advice
    to application endpoints.  This guidance is specifically addressed
@@ -7528,20 +7618,25 @@ Note to Readers
    The document also discusses common misconceptions about the degree to
    which Operating Systems and libraries can abstract IPv6 issues away
    and explains common regressions to avoid when deploying IPv6 support.
-- **draft-ietf-v6ops-ipv6-only-09** (new-draft, score 0, ignored_after_review) [v6ops]: [IPv6 Terminology Definitions](https://datatracker.ietf.org/doc/draft-ietf-v6ops-ipv6-only/) — This document defines the terminology regarding the usage of
+- **draft-ietf-v6ops-ipv6-only-10** (new-draft, score 0, ignored_after_review) [v6ops]: [IPv6 Terminology Definitions](https://datatracker.ietf.org/doc/draft-ietf-v6ops-ipv6-only/) — This document defines the terminology regarding the usage of
    expressions such as "IPv6-Only" and "IPv6-Mostly", in order to avoid
    confusions when using them in IETF and other documents.  In
    particular, a goal is to provide a reference that describes the
-   actual "IPv6-Only" functionality being used in a given scope, not the
-   installed protocol stack support.
-- **draft-jiang-idr-sr-policy-composite-path-10** (new-draft, score 0, ignored_after_review) [idr]: [BGP Extensions of SR Policy for Composite Candidate Path](https://datatracker.ietf.org/doc/draft-jiang-idr-sr-policy-composite-path/) — SR Policy Architecture [RFC9256] defines the concept of a Composite
-   Candidate Path. A regular SR Policy Candidate Path outputs traffic
-   to a set of Segment Lists, while an SR Policy Composite Candidate
-   Path outputs traffic recursively to a set of SR Policies on the same
-   headend. This document defines extensions to BGP to distribute SR
-   policies carrying composite candidate path information.  So that
-   composite candidate paths can be installed when the SR policy is
-   applied.
+   actual "IPv6-Only" functionality being used natively in a given
+   scope, not the installed protocol stack support.
+- **draft-jabley-regext-allowable-dnssec-parameters-02** (new-draft, score 0, ignored_after_review) [none]: [Acceptance of DNSSEC Parameters in EPP](https://datatracker.ietf.org/doc/draft-jabley-regext-allowable-dnssec-parameters/) — The Extensible Provisioning Protocol (EPP) is used to submit DNSSEC
+   parameters for domain names to domain name registries.  Registries
+   and registrars often restrict the values they accept, and those
+   restrictions vary from registry to registry.  The resulting
+   uncertainty makes it difficult for DNS operators to adopt new
+   algorithms.  This document recommends that registries and registrars
+   base their acceptance policies on the IANA registries for DNSSEC
+   algorithms and digest types, and distinguishes between values that
+   can be accepted without any local implementation, which are to be
+   accepted unless denied, and values that require the registry to
+   implement something first, which may be rejected until it has done
+   so.  It also describes how this policy relates to existing
+   recommendations for CDS and CDNSKEY processing.
 - **draft-jones-cryptric-01** (new-draft, score 0, ignored_after_review) [none]: [Cryptric: A Post-Quantum Cryptographic Metric for Detached Evidence Handoffs](https://datatracker.ietf.org/doc/draft-jones-cryptric/) — Cryptric defines a metering and settlement profile for detached
    cryptographic evidence delivery.  It separates customer-declared
    source coverage, provider cryptographic work, completed delivery
@@ -7554,14 +7649,21 @@ Note to Readers
    defines a reproducible way to report the rate at which a provider
    completes the cryptographic operations in that workflow, alongside
    technical acceptance and latency.
-- **draft-jones-outerprise-composition-01** (new-draft, score 0, ignored_after_review) [none]: [Outerprise: Composing Detached Evidence Handoffs](https://datatracker.ietf.org/doc/draft-jones-outerprise-composition/) — This document describes the Outerprise architecture for composing
-   evidence handoffs across administrative boundaries.  It identifies
-   the inputs, outputs, and checks that connect relationship
-   establishment, evidence preparation, delivery, local verification,
-   and disposition recording.  A public publication crosswalk
-   illustrates detached verification of captured evidence.  Synthetic
-   vectors exercise object binding, return correlation, and policy-
-   target binding.
+- **draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07** (new-draft, score 0, ignored_after_review) [none]: [Module-Lattice-Based Signatures with Merkle Tree Ladders (MTL-ML-DSA) for DNSSEC](https://datatracker.ietf.org/doc/draft-kaizer-dnsop-ml-dsa-mtl-dnssec/) — This document describes how to apply the Module-Lattice-Based Digital
+   Signature Algorithm (ML-DSA) and Merkle Tree Ladders (MTL) as a
+   conservative post-quantum cryptographic algorithm for DNS Security
+   Extensions (DNSSEC).  This combination is referred to as the MTL-ML-
+   DSA Signature scheme.  This document describes how to specify MTL-ML-
+   DSA keys and signatures in DNSSEC, specifically for ML-DSA-44 with
+   SHAKE-128.
+- **draft-kousidis-lamps-x509-slhdsa-fewsigs-00** (new-draft, score 0, ignored_after_review) [none]: [Internet X.509 Public Key Infrastructure: Algorithm Identifiers for SLH-DSA with a Limited Number of Signatures (SLH-DSA-FEW)](https://datatracker.ietf.org/doc/draft-kousidis-lamps-x509-slhdsa-fewsigs/) — RFC 9909 specifies the conventions for using the Stateless Hash-Based
+   Digital Signature Algorithm (SLH-DSA) in the X.509 Public Key
+   Infrastructure.  NIST SP 800-230 adds six SLH-DSA parameter sets that
+   are restricted to at most 2^24 signatures per signing key.  The
+   security of these parameters depends on adhering to this limit.  This
+   document specifies the algorithm identifiers for these parameter sets
+   in X.509 and updates RFC 9909 to address the much lower signature
+   limit.
 - **draft-li-sardma-udp-00** (new-draft, score 0, ignored_after_review) [none]: [Semantic-Aware and Precision-Adaptive RDMA over UDP (SA-RDMA)](https://datatracker.ietf.org/doc/draft-li-sardma-udp/) — Existing RDMA transports treat remote memory as untyped byte ranges.
    In distributed machine learning (ML) workloads--particularly Mixture-
    of-Experts (MoE) all-to-all dispatch and gradient synchronization--
@@ -7825,6 +7927,47 @@ Note to Readers
    whole document, and the signing keys are bound to the domain by a
    DNSSEC-signed record.  A reader can thus learn, without trusting the
    web server alone, what a site had committed to and since when.
+- **draft-pesce-ndas-js8-00** (new-draft, score 0, ignored_after_review) [none]: [Transmission of IPv4 Datagrams over the JS8 Digital Mode](https://datatracker.ietf.org/doc/draft-pesce-ndas-js8/) — This document specifies the transmission of IPv4 datagrams over JS8,
+   the eight-tone frequency-shift-keyed mode derived from FT8 and
+   implemented by the JS8Call application.  It reuses the Narrowband
+   Datagram Adaptation Sublayer (NDAS) specified in the companion Morse
+   document and adds the JS8-specific segmentation, slot discipline, and
+   encoding needed to carry NDAS Protocol Data Units in JS8 frames.  Two
+   profiles are defined: one operating through the application
+   programming interface of an unmodified JS8Call installation, which
+   trades throughput for immediate deployability, and one operating
+   directly on the JS8 physical layer, which carries 72 bits per frame.
+   Usable throughput is 2.1 to 16 bit/s while transmitting in every
+   slot, or half that, 1.1 to 8 bit/s, in each direction of a link,
+   depending on the JS8 speed selected.  Particular attention is given
+   to JS8's dependence on a shared time reference, which is the
+   principal operational hazard in exactly the scenarios that motivate
+   this work.
+- **draft-pesce-ndas-jtty-00** (new-draft, score 0, ignored_after_review) [none]: [Transmission of IPv4 Datagrams over the JTTY Digital Mode](https://datatracker.ietf.org/doc/draft-pesce-ndas-jtty/) — This document specifies the transmission of IPv4 datagrams over JTTY,
+   the non-slotted four-tone Gaussian frequency-shift-keyed mode
+   introduced in WSJT-X 3.2.  It reuses the Narrowband Datagram
+   Adaptation Sublayer (NDAS) specified in the companion Morse document
+   and adds the JTTY-specific frame mapping.  Of the three bearers in
+   this document set JTTY is the fastest, delivering 15.89 bit/s in its
+   native profile, and it shares with Morse the property of requiring no
+   shared time reference, which is the decisive advantage in the
+   scenarios that motivate this work.  The specification exploits two
+   features of JTTY that fit datagram carriage unusually well: its six-
+   bit text atom is a full sixty-four-entry code space, so thirty bits
+   per frame are carried with no escaping, and its end-of-message bit
+   delimits a transmission, so no segmentation header is needed at all.
+- **draft-pesce-ndas-morse-00** (new-draft, score 0, ignored_after_review) [none]: [Transmission of IPv4 Datagrams over International Morse Code](https://datatracker.ietf.org/doc/draft-pesce-ndas-morse/) — This document specifies the Narrowband Datagram Adaptation Sublayer
+   (NDAS), a link-layer adaptation for carrying IPv4 datagrams over
+   radio bearers whose usable throughput is on the order of a few bits
+   per second, and specifies the mapping of NDAS onto International
+   Morse code as defined in ITU-R Recommendation M.1677-1.  The mapping
+   is intended for use on amateur radio allocations where Morse
+   telegraphy remains an authorized emission, where propagation supports
+   intercontinental paths at transmitter powers of a few watts, and
+   where no terrestrial infrastructure is available.  Two companion
+   documents map the same adaptation sublayer onto the JS8 and JTTY
+   digital modes.  Unlike earlier work on unconventional bearers, this
+   specification is intended to be implemented and operated.
 - **draft-prz-lsr-ash-packets-10** (new-draft, score 0, ignored_after_review) [none]: [IS-IS Aggregated SNP Hash Packets](https://datatracker.ietf.org/doc/draft-prz-lsr-ash-packets/) — The document presents an optional new type of database
    synchronization packet called an Aggregated SNP Hash (ASH).  When
    feasible, it compresses traditional SNP exchanges into a dynamic
@@ -7857,19 +8000,26 @@ Note to Readers
    SETUP.  Request tracing carries context on SUBSCRIBE and FETCH.
    Object delivery tracing carries context on selected Objects delivered
    for either request.
-- **draft-sidor-pce-multipath-metric-02** (new-draft, score 0, ignored_after_review) [none]: [Signaling Per-Path Metric in the Path Computation Element Communication Protocol (PCEP)](https://datatracker.ietf.org/doc/draft-sidor-pce-multipath-metric/) — The Path Computation Element Communication Protocol (PCEP) extensions
-   for signaling multipath information allow multiple forwarding paths
-   to be associated with a single PCEP Label Switched Path (LSP); for
-   Segment Routing (SR) Policy, these paths are the Segment Lists of a
-   Candidate Path.  However, the METRIC object remains encoded at the
-   LSP level, and per-path encoding of the METRIC object is explicitly
-   left out of scope.
+- **draft-sholokhov-sdmlink-00** (new-draft, score 0, ignored_after_review) [none]: [SDM-Link: Isochronous Network Transport Protocol for Bit-Exact PCM and 1-Bit Sigma-Delta Modulated (DSD) Audio](https://datatracker.ietf.org/doc/draft-sholokhov-sdmlink/) — This document specifies SDM-Link (version 1), a lightweight
+   application-layer network transport protocol for streaming pre-
+   decoded Linear Pulse-Code Modulation (PCM) and raw 1-bit Sigma-Delta
+   Modulated / Direct Stream Digital (DSD) audio frames from a compute
+   host to a dedicated network-attached digital audio endpoint.
 
-   This document extends PCEP to signal per-path (for SR Policy, per
-   Segment List) metric information by reusing the existing METRIC
-   object within the multipath constructs, including the per-path
-   attribute list defined for multipath LSPs in stateful PCEP messages,
-   and defines the associated capability negotiation.
+   Unlike network-clocked studio audio protocols that require Precision
+   Time Protocol (PTP) synchronization or Asynchronous Sample Rate
+   Conversion (ASRC), SDM-Link treats the asynchronous local oscillator
+   of the receiving Digital-to- Analog Converter (DAC) as the sole
+   master clock.  SDM-Link combines a persistent TCP control channel --
+   used for session negotiation, 20 Hz buffer-fill telemetry beacons
+   (SACK) driving a smooth Proportional-Integral PLL pacer, selective
+   Automatic Repeat Request (NACK), in-band gapless stream
+   reconfiguration ("SDMR"), zero-DC DAC clock retention ("SDMH"), and
+   optional end-to-end bit- exact DMA stream verification ("SDMV") --
+   with an unfragmented, MTU-locked Isochronous UDP data plane (1360
+   octets per datagram) tagged with DSCP EF (0xB8) and compatible with
+   hardware NIC launch-time scheduling (IEEE 802.1Qbv / Linux
+   SO_TXTIME).
 - **draft-smyslov-ipsecme-ikev2-psp-03** (new-draft, score 0, ignored_after_review) [none]: [Using the Internet Key Exchange Protocol Version 2 (IKEv2) for PSP Key Management](https://datatracker.ietf.org/doc/draft-smyslov-ipsecme-ikev2-psp/) — This document specifies how the Internet Key Exchange Version 2
    (IKEv2) protocol can be used for supplying keys for the PSP Security
    Protocol (PSP).
@@ -7926,81 +8076,33 @@ Note to Readers
    gateway is a simple proxy that converts the RESTCONF requests into
    CORECONF FETCH and iPATCH requests, so that constrained devices can
    be managed with RESTCONF tools.
+- **draft-toutain-schc-coreconf-management-03** (new-draft, score 0, ignored_after_review) [none]: [CORECONF Rule management for SCHC](https://datatracker.ietf.org/doc/draft-toutain-schc-coreconf-management/) — This document describes how CORECONF can be applied to SCHC for
+   context and rule set management between endpoints.  It also defines a
+   YANG module with an RPC to duplicate an existing Rule and apply some
+   modifications, and an RPC to reset the Set of Rules to its initial
+   content.
+- **draft-toutain-schc-rule-action-00** (new-draft, score 0, ignored_after_review) [none]: [Actions for Static Context Header Compression (SCHC) Rules](https://datatracker.ietf.org/doc/draft-toutain-schc-rule-action/) — In the SCHC framework, selecting a compression Rule triggers the
+   compression of the packet, and the best compression result is sent to
+   the other end.  This document introduces the Rule Action, which
+   extends this behavior: after the matching phase, when a Rule is
+   selected, the packet is handed over to a local process named by the
+   Action.  Depending on the Action, the compression is either stopped,
+   or continues and the SCHC Packet is still sent.  An Action can be
+   used to answer on behalf of a Device, for instance a ping proxy where
+   the SCHC Core answers ICMPv6 Echo Requests, or to trigger Rule
+   management functions.
+- **draft-tudor-asdf-proxy-privacy-01** (new-draft, score 0, ignored_after_review) [none]: [Enhanced privacy for SDF proxy operations](https://datatracker.ietf.org/doc/draft-tudor-asdf-proxy-privacy/) — The Semantic Definition Format (SDF) enables ecosystem-independent
+   descriptions of IoT device interaction capabilities.  When a proxy
+   mediates communication between applications and devices, it requires
+   SDF definitions and ecosystem-specific mappings for translation.
+   These definitions may contain privacy-sensitive information about
+   devices and their interactions.  This document defines an SDF
+   extension for marking sensitive definitions and specifies mechanisms
+   for generating privacy-preserving SDF documents that enable proxy
+   operation without exposing sensitive information.
 - **draft-usama-tls-1-2-deprecated-00** (new-draft, score 0, ignored_after_review) [none]: [TLS 1.2 is Deprecated](https://datatracker.ietf.org/doc/draft-usama-tls-1-2-deprecated/) — Following up on the decision not to add post-quantum support for TLS
    1.2 (RFC9851) and based on the recent cryptanalytic advancements, the
    use of TLS 1.2 is deprecated.
-- **draft-usama-tls-mti-ist-nul-00** (new-draft, score 0, ignored_after_review) [none]: [TLS MTI is NUL](https://datatracker.ietf.org/doc/draft-usama-tls-mti-ist-nul/) — Mandatory-To-Implement (MTI) cipher suites in TLS 1.2 and 1.3
-   specifications are not post-quantum secure.  Moreover, there might be
-   times when the MTI cipher suites in TLS 1.2 and 1.3 specifications
-   served a good purpose of providing a helpful interoperability
-   baseline.  It no longer seems to be the case.  It is nowadays seen
-   mostly in appeals and disputes.  It is, therefore, set to NUL.
-- **draft-vandemeent-mux-status-frame-01** (new-draft, score 0, ignored_after_review) [none]: [MUX Status Frame: Two-Way Reachability Signalling without an Enumeration Oracle](https://datatracker.ietf.org/doc/draft-vandemeent-mux-status-frame/) — This document defines the MUX Status Frame, a two-octet,
-   relationship-scoped signal that lets a multiplexing routing layer
-   tell a proven, related peer that a destination is unavailable -
-   offline, not in session, superseded, or permanently revoked
-   (tombstoned) - while disclosing nothing to the open network.  It
-   resolves the tension between two failure modes of a null-routing mux:
-   silently dropping traffic to a dead peer (a false positive - the
-   sender believes it landed) and answering honestly to everyone (an
-   enumeration oracle mapping who is alive, dead, or revoked).  The
-   frame carries an honest liveness/tombstone status ONLY on a
-   relationship-scoped trusted path; to the world, and to any merely
-   authenticated but unrelated peer, the entire frame is zero.  Status
-   is derived from the canonical naming record and session liveness, not
-   from a separate blocklist.  The encoding is deterministic so
-   independent implementations agree byte-for-byte.  This protocol is
-   transport-agnostic and complements JIS [JIS], AINS [AINS], TIBET
-   [TIBET], and RVP [RVP].
-- **draft-vasters-json-structure-alternate-names-04** (new-draft, score 0, ignored_after_review) [none]: [JSON Structure: Alternate Names and Descriptions](https://datatracker.ietf.org/doc/draft-vasters-json-structure-alternate-names/) — This document is an extension to JSON Structure Core.  It defines
-   three annotation keywords, altnames, altenums, and descriptions,
-   which allow schema authors to provide alternative identifiers,
-   display names, and multi-variant descriptions for types, properties,
-   and enumeration values.
-- **draft-vasters-json-structure-cond-composition-04** (new-draft, score 0, ignored_after_review) [none]: [JSON Structure: Conditional Composition](https://datatracker.ietf.org/doc/draft-vasters-json-structure-cond-composition/) — This document specifies JSON Structure Conditional Composition, an
-   extension to JSON Structure Core that introduces composition
-   constructs for combining multiple schema definitions.  In particular,
-   this specification defines the semantics, syntax, and constraints for
-   the keywords allOf, anyOf, oneOf, and not, as well as the if/then/
-   else conditional construct.
-- **draft-vasters-json-structure-core-05** (new-draft, score 0, ignored_after_review) [none]: [JSON Structure: Core](https://datatracker.ietf.org/doc/draft-vasters-json-structure-core/) — This document specifies JSON Structure, a data structure definition
-   language that enforces strict typing, modularity, and determinism.
-   JSON Structure describes JSON-encoded data such that mapping to and
-   from programming languages and databases and other data formats is
-   straightforward.
-- **draft-vasters-json-structure-import-04** (new-draft, score 0, ignored_after_review) [none]: [JSON Structure: Import](https://datatracker.ietf.org/doc/draft-vasters-json-structure-import/) — This document specifies the $import and $importdefs keywords as
-   extensions to JSON Structure Core.  These keywords allow a schema to
-   import definitions from external schema documents.
-- **draft-vasters-json-structure-sem-ann-01** (new-draft, score 0, ignored_after_review) [none]: [JSON Structure: Semantic and Reference-System Annotations](https://datatracker.ietf.org/doc/draft-vasters-json-structure-sem-ann/) — Data types describe representation, but they do not explain the
-   semantic, temporal, spatial, and operational characteristics needed
-   to interpret and compare data.  This document defines optional JSON
-   Structure annotations that bind schema nodes to terms in external
-   vocabularies; annotations for observation results, observed
-   properties, features of interest, procedures, time semantics,
-   quality, derivation, and cadence; annotations for spatial referencing
-   by coordinates, by vector and tensor reference frames, by
-   transformations between frames, and along linear elements; and
-   annotations for color spaces, audio channel layouts, spectral bands,
-   code lists, and measurement conditioning.
-
-   The annotations make an incompatibility between two data sets
-   detectable by machine; they do not resolve one.  They are optional,
-   and their absence does not make a schema invalid.
-- **draft-vasters-json-structure-units-04** (new-draft, score 0, ignored_after_review) [none]: [JSON Structure: Symbols, Scientific Units, and Currencies](https://datatracker.ietf.org/doc/draft-vasters-json-structure-units/) — This document specifies "JSON Structure Symbols, Scientific Units,
-   and Currencies", an extension to JSON Structure Core.  This
-   specification defines a set of annotation keywords for associating
-   scientific unit and currency metadata and constraints, primarily for
-   use with numeric values.
-
-   This extension provides a mechanism for schema authors to explicitly
-   declare the unit associated with numeric data, thereby enabling
-   precise mapping between schema representations and external data
-   systems.
-- **draft-vasters-json-structure-validation-04** (new-draft, score 0, ignored_after_review) [none]: [JSON Structure: Validation Extensions](https://datatracker.ietf.org/doc/draft-vasters-json-structure-validation/) — The JSON Structure Validation extension provides schema authors with
-   additional means to constrain instance data.  These keywords are
-   applied in conjunction with the constructs defined in JSON Structure
-   Core.  The keywords defined herein include numeric, string, array,
-   and object validation keywords as well as conditional validations.
 - **draft-young-md-query-26** (new-draft, score 0, ignored_after_review) [none]: [Metadata Query Protocol](https://datatracker.ietf.org/doc/draft-young-md-query/) — This document defines a simple protocol for retrieving metadata about
    named entities, or named collections of entities.  The goal of the
    protocol is to profile various aspects of HTTP to allow requesters to
@@ -8023,11 +8125,6 @@ Editorial Note (To be removed by RFC Editor before publication)
    available from [md-query].
 
    The changes in this draft are summarized in Appendix A.27.
-- **draft-zhou-bpm-enhanced-alternate-marking-00** (new-draft, score 0, ignored_after_review) [none]: [Enhanced Alternate Marking Method](https://datatracker.ietf.org/doc/draft-zhou-bpm-enhanced-alternate-marking/) — This document extends the IPv6 Alternate Marking Option to provide
-   enhanced capabilities and allow advanced functionalities.  With this
-   extension, it can be possible to perform thicker packet loss
-   measurements and more dense delay measurements with no limitation for
-   the number of concurrent flows under monitoring.
 
 ## Errors / fetch failures
 
